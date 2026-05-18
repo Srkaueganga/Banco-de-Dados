@@ -1,0 +1,22 @@
+CREATE DATABASE aluno;
+USE aluno;
+
+
+CREATE TABLE aluno (
+    id INT PRIMARY KEY,
+    nome VARCHAR(100),
+    idade INT
+);
+ALTER TABLE aluno
+ADD COLUMN email VARCHAR (150);
+ALTER TABLE aluno ADD COLUMN data_nascimento DATE;
+ALTER TABLE aluno MODIFY COLUMN idade TINYINT;
+ALTER TABLE aluno RENAME COLUMN nome TO nome_completo;
+ALTER TABLE aluno DROP COLUMN idade;
+
+ALTER TABLE aluno MODIFY COLUMN nome_completo VARCHAR(100) NOT NULL;
+ALTER TABLE aluno ADD UNIQUE KEY uk_email (email);
+
+RENAME TABLE aluno TO estudantes;
+ALTER TABLE estudantes MODIFY COLUMN email VARCHAR(150) AFTER nome_completo;
+ALTER TABLE estudantes DROP INDEX uk_email;
